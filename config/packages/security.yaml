@@ -1,39 +1,38 @@
-security:
-    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
-    password_hashers:
-        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+security: # Configuration du SecurityBundle
+    password_hashers: # Algorithmes de hachage
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto' # Algorithme le plus sûr disponible
 
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
-    providers:
-        users_in_memory: { memory: null }
+    providers: # Fournisseurs d'utilisateurs
+        app_user_provider: # Fournisseur basé sur Doctrine
+            entity: # Chargement depuis l'entité
+                class: App\Entity\User # Classe utilisateur
+                property: email # Identifiant de connexion
 
-    firewalls:
-        dev:
-            # Ensure dev tools and static assets are always allowed
-            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
-            security: false
-        main:
-            lazy: true
-            provider: users_in_memory
+    firewalls: # Pare-feux
+        dev: # Outils de développement
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/) # URLs non protégées
+            security: false # Sécurité désactivée
+        main: # Pare-feu principal
+            lazy: true # Session chargée seulement si nécessaire
+            provider: app_user_provider # Utilise le fournisseur Doctrine
+            form_login: # Connexion par formulaire
+                login_path: app_login # Route de la page de connexion
+                check_path: app_login # Route de traitement
+                enable_csrf: true # Protection CSRF
+                default_target_path: app_home # Redirection après connexion
+            logout: # Déconnexion
+                path: app_logout # Route de déconnexion
+                target: app_home # Redirection après déconnexion
 
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
+    access_control: # Règles d'accès par URL
+        - { path: ^/tutoriel/nouveau, roles: ROLE_USER } # Rédiger : membres connectés uniquement
+        - { path: ^/profil, roles: ROLE_USER } # Profil : membres connectés uniquement
 
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Note: Only the *first* matching rule is applied
-    access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
-
-when@test:
-    security:
-        password_hashers:
-            # Password hashers are resource-intensive by design to ensure security.
-            # In tests, it's safe to reduce their cost to improve performance.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon
+when@test: # Configuration pour les tests
+    security: # SecurityBundle en test
+        password_hashers: # Hachage rapide en test
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: # Interface concernée
+                algorithm: auto # Algorithme automatique
+                cost: 4 # Coût minimal bcrypt
+                time_cost: 3 # Coût minimal argon
+                memory_cost: 10 # Mémoire minimale argon
