@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block body %}{# Contenu de la page d'accueil #}
+    <h2 class="mb-4">Derniers tutoriels publiés</h2>{# Titre de section #}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">{# Grille de cartes #}
+        {% for tutorial in tutorials %}{# Parcourt les 6 derniers #}
+            {% include '_partials/_tutorial_card.html.twig' %}{# Carte du tutoriel #}
+        {% else %}{# Aucun tutoriel #}
+            <p class="text-muted">Aucun tutoriel pour le moment.</p>{# Message vide #}
+        {% endfor %}{# Fin de la boucle #}
+    </div>{# Fin de la grille #}
+    <div class="text-end mb-5"><a class="btn btn-primary text-uppercase" href="{{ path('app_tutorial_index') }}">Tous les tutoriels →</a></div>{# Lien vers la liste #}
+
+    <div class="row g-4">{# Grille des filtres #}
+        <div class="col-md-6">{# Colonne catégories #}
+            <h4>Catégories</h4>{# Titre #}
+            {% for category in categories %}{# Parcourt les catégories #}
+                <a href="{{ path('app_category_show', {id: category.id}) }}" class="badge text-bg-primary fs-6 mb-1">{{ category.name }}</a>{# Badge catégorie #}
+            {% endfor %}{# Fin de la boucle #}
+        </div>{# Fin de la colonne #}
+        <div class="col-md-6">{# Colonne tags #}
+            <h4>Tags</h4>{# Titre #}
+            {% for tag in tags %}{# Parcourt les tags #}
+                <a href="{{ path('app_tag_show', {id: tag.id}) }}" class="badge rounded-pill text-bg-secondary fs-6 mb-1">#{{ tag.name }}</a>{# Badge tag #}
+            {% endfor %}{# Fin de la boucle #}
+        </div>{# Fin de la colonne #}
+    </div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

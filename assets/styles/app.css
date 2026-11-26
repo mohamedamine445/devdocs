@@ -1,3 +1,7 @@
-body {
-    background-color: skyblue;
-}
+/* Ajustements propres à DevDocs, par-dessus le template Clean Blog */
+.tutorial-card { transition: transform .15s ease, box-shadow .15s ease; } /* Animation des cartes */
+.tutorial-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); } /* Effet au survol */
+.tutorial-card .card-title a { color: #212529; text-decoration: none; } /* Titre de carte sans soulignement */
+.badge a, a.badge { text-decoration: none; } /* Badges cliquables sans soulignement */
+.tutorial-content h2 { font-size: 1.6rem; margin-top: 2rem; } /* Titres dans le contenu */
+.comment + .comment { border-top: 1px solid #dee2e6; } /* Séparateur entre commentaires */

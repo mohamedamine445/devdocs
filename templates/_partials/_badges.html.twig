@@ -1,0 +1,4 @@
+<a href="{{ path('app_category_show', {id: tutorial.category.id}) }}" class="badge text-bg-primary">{{ tutorial.category.name }}</a>{# Badge catégorie cliquable #}
+{% for tag in tutorial.tags %}{# Parcourt les tags #}
+    <a href="{{ path('app_tag_show', {id: tag.id}) }}" class="badge rounded-pill text-bg-secondary">#{{ tag.name }}</a>{# Badge tag cliquable #}
+{% endfor %}{# Fin des tags #}

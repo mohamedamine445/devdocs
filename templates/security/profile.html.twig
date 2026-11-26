@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}Mon profil - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête #}
+    {% include '_partials/_masthead.html.twig' with { heading: app.user.pseudonyme, subheading: app.user.email, image: 'images/about-bg.jpg' } %}{# Masthead du profil #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu #}
+    <h3 class="mb-4">Mes tutoriels <span class="badge text-bg-info">{{ app.user.tutorials|length }}</span></h3>{# Titre + compteur #}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">{# Grille de cartes #}
+        {% for tutorial in app.user.tutorials %}{# Tutoriels de l'utilisateur #}
+            {% include '_partials/_tutorial_card.html.twig' %}{# Carte #}
+        {% else %}{# Aucun tutoriel #}
+            <p class="text-muted">Vous n'avez encore rien publié. <a href="{{ path('app_tutorial_new') }}">Rédiger un tuto</a></p>{# Message vide #}
+        {% endfor %}{# Fin de la boucle #}
+    </div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

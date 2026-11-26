@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}Inscription - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête #}
+    {% include '_partials/_masthead.html.twig' with { heading: 'Inscription', subheading: 'Rejoignez la communauté DevDocs', image: 'images/contact-bg.jpg' } %}{# Masthead #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu #}
+<div class="row justify-content-center">{# Grille #}
+    <div class="col-md-6">{# Colonne #}
+        <div class="card"><div class="card-body">{# Carte #}
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}{# Début (validation côté serveur) #}
+            {{ form_widget(form) }}{# Champs avec le thème Bootstrap 5 #}
+            <button class="btn btn-primary w-100">Créer mon compte</button>{# Bouton #}
+            {{ form_end(form) }}{# Fin du formulaire #}
+        </div></div>{# Fin de la carte #}
+    </div>{# Fin de la colonne #}
+</div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

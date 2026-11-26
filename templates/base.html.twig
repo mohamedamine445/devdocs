@@ -1,24 +1,40 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<!DOCTYPE html>{# Type de document HTML5 #}
+<html lang="fr">{# Langue de la page #}
+<head>{# En-tête du document #}
+    <meta charset="UTF-8">{# Encodage #}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">{# Responsive #}
+    <title>{% block title %}DevDocs - Plateforme Collaborative{% endblock %}</title>{# Titre surchargeable #}
+    <link rel="icon" href="{{ asset('favicon.ico') }}">{# Favicon du template #}
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic|Open+Sans:400,600,700,800" rel="stylesheet">{# Polices du template #}
+    {% block stylesheets %}{# Bloc des feuilles de style #}
+        <link rel="stylesheet" href="{{ asset('styles/clean-blog.css') }}">{# CSS du template Clean Blog #}
+    {% endblock %}{# Fin du bloc #}
+    {% block javascripts %}{# Bloc des scripts #}
+        {{ importmap('app') }}{# Bootstrap 5.3 + app.js + app.css via AssetMapper #}
+    {% endblock %}{# Fin du bloc #}
+</head>{# Fin de l'en-tête #}
+<body>{# Corps de la page #}
+    {% include '_partials/_nav.html.twig' %}{# Barre de navigation #}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+    {% block header %}{# En-tête « masthead » du template, surchargeable #}
+        {% include '_partials/_masthead.html.twig' with { heading: 'DevDocs', subheading: 'Tutoriels techniques écrits par la communauté', image: 'images/home-bg.jpg' } %}{# En-tête par défaut #}
+    {% endblock %}{# Fin du bloc #}
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
-</html>
+    <div class="container px-4 px-lg-5">{# Zone des messages flash #}
+        {% for label, messages in app.flashes %}{# Parcourt les types de messages #}
+            {% for message in messages %}{# Parcourt les messages #}
+                <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">{# Alerte Bootstrap #}
+                    {{ message }}{# Texte du message #}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>{# Bouton fermer #}
+                </div>{# Fin de l'alerte #}
+            {% endfor %}{# Fin des messages #}
+        {% endfor %}{# Fin des types #}
+    </div>{# Fin de la zone #}
+
+    <main class="container px-4 px-lg-5 mb-5">{# Contenu principal #}
+        {% block body %}{% endblock %}{# Contenu propre à chaque page #}
+    </main>{# Fin du contenu #}
+
+    {% include '_partials/_footer.html.twig' %}{# Pied de page #}
+</body>{# Fin du corps #}
+</html>{# Fin du document #}

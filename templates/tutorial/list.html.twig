@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}{{ heading }} - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête personnalisé #}
+    {% include '_partials/_masthead.html.twig' with { heading: heading, subheading: subheading ?? (tutorials|length ~ ' tutoriel(s)'), image: 'images/about-bg.jpg' } %}{# Masthead de la liste #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu de la liste #}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">{# Grille de cartes #}
+        {% for tutorial in tutorials %}{# Parcourt les tutoriels #}
+            {% include '_partials/_tutorial_card.html.twig' %}{# Carte du tutoriel #}
+        {% else %}{# Liste vide #}
+            <p class="text-muted">Aucun tutoriel ne correspond à ce filtre.</p>{# Message vide #}
+        {% endfor %}{# Fin de la boucle #}
+    </div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

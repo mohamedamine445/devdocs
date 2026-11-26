@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}{{ title }} - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête #}
+    {% include '_partials/_masthead.html.twig' with { heading: title, subheading: 'Partagez vos connaissances', image: 'images/contact-bg.jpg' } %}{# Masthead du formulaire #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu #}
+<div class="row justify-content-center">{# Grille #}
+    <div class="col-lg-8">{# Colonne #}
+        <div class="card"><div class="card-body">{# Carte du formulaire #}
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}{# Début (validation côté serveur) #}
+            {{ form_widget(form) }}{# Tous les champs avec le thème Bootstrap 5 #}
+            <button class="btn btn-primary text-uppercase">Enregistrer</button>{# Bouton d'envoi #}
+            {{ form_end(form) }}{# Fin du formulaire #}
+        </div></div>{# Fin de la carte #}
+    </div>{# Fin de la colonne #}
+</div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

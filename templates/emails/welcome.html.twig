@@ -1,0 +1,7 @@
+{% extends 'emails/_layout.html.twig' %}{# Hérite de la mise en page des e-mails #}
+{% block content %}{# Contenu #}
+    <h2 style="margin-top:0;">Bienvenue {{ user.pseudonyme }} ! 🎉</h2>{# Titre #}
+    <p>Votre compte DevDocs a bien été créé avec l'adresse <strong>{{ user.email }}</strong>.</p>{# Confirmation #}
+    <p>Vous pouvez dès maintenant publier vos tutoriels et commenter ceux de la communauté.</p>{# Explication #}
+    <p><a href="{{ url('app_login') }}" style="display:inline-block;background:#0085a1;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;">Se connecter</a></p>{# Bouton #}
+{% endblock %}{# Fin du bloc #}

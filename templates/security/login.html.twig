@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}Connexion - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête #}
+    {% include '_partials/_masthead.html.twig' with { heading: 'Connexion', subheading: 'Accédez à votre espace', image: 'images/contact-bg.jpg' } %}{# Masthead #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu #}
+<div class="row justify-content-center">{# Grille #}
+    <div class="col-md-6">{# Colonne #}
+        <div class="card"><div class="card-body">{# Carte #}
+            {% if error %}<div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}{# Erreur de connexion #}
+            <form method="post">{# Formulaire de connexion #}
+                <div class="mb-3">{# Groupe e-mail #}
+                    <label for="username" class="form-label">E-mail</label>{# Libellé #}
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>{# Champ e-mail #}
+                </div>{# Fin du groupe #}
+                <div class="mb-3">{# Groupe mot de passe #}
+                    <label for="password" class="form-label">Mot de passe</label>{# Libellé #}
+                    <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>{# Champ mot de passe #}
+                </div>{# Fin du groupe #}
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">{# Jeton CSRF #}
+                <button class="btn btn-primary w-100" type="submit">Se connecter</button>{# Bouton #}
+            </form>{# Fin du formulaire #}
+            <p class="mt-3 mb-0 small text-center">Pas de compte ? <a href="{{ path('app_register') }}">Inscrivez-vous</a></p>{# Lien inscription #}
+        </div></div>{# Fin de la carte #}
+    </div>{# Fin de la colonne #}
+</div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

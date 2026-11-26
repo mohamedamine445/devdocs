@@ -1,0 +1,14 @@
+<!DOCTYPE html>{# Document HTML de l'e-mail #}
+<html lang="fr">{# Langue #}
+<body style="margin:0;padding:0;background:#f1f3f5;font-family:Arial,Helvetica,sans-serif;">{# Fond gris (CSS en ligne) #}
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 0;">{# Tableau de mise en page #}
+        <tr><td align="center">{# Cellule centrée #}
+            <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">{# Carte blanche #}
+                <tr><td style="background:#0085a1;color:#ffffff;padding:24px;font-size:24px;font-weight:bold;">DevDocs</td></tr>{# Bandeau aux couleurs du template #}
+                <tr><td style="padding:24px;color:#212529;font-size:15px;line-height:1.6;">{% block content %}{% endblock %}</td></tr>{# Contenu propre à chaque e-mail #}
+                <tr><td style="padding:16px 24px;background:#f8f9fa;color:#6c757d;font-size:12px;">E-mail automatique envoyé par DevDocs — merci de ne pas répondre.</td></tr>{# Pied de l'e-mail #}
+            </table>{# Fin de la carte #}
+        </td></tr>{# Fin de la cellule #}
+    </table>{# Fin du tableau #}
+</body>{# Fin du corps #}
+</html>{# Fin du document #}

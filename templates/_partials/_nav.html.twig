@@ -1,0 +1,20 @@
+<nav class="navbar navbar-expand-lg navbar-light" id="mainNav">{# Navbar du template Clean Blog #}
+    <div class="container px-4 px-lg-5">{# Conteneur #}
+        <a class="navbar-brand" href="{{ path('app_home') }}">DevDocs</a>{# Logo / accueil #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu">Menu ☰</button>{# Bouton mobile #}
+        <div class="collapse navbar-collapse" id="navbarResponsive">{# Menu repliable #}
+            <ul class="navbar-nav ms-auto py-4 py-lg-0">{# Liens #}
+                <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_home') }}">Accueil</a></li>{# Lien accueil #}
+                <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_tutorial_index') }}">Tutoriels</a></li>{# Lien liste #}
+                {% if app.user %}{# Membre connecté #}
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_tutorial_new') }}">Rédiger un tuto</a></li>{# Lien rédaction #}
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_profile') }}">Mon Profil ({{ app.user.pseudonyme }})</a></li>{# Lien profil #}
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_logout') }}">Déconnexion</a></li>{# Lien déconnexion #}
+                {% else %}{# Visiteur anonyme #}
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_login') }}">Connexion</a></li>{# Lien connexion #}
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="{{ path('app_register') }}">Inscription</a></li>{# Lien inscription #}
+                {% endif %}{# Fin de la condition #}
+            </ul>{# Fin des liens #}
+        </div>{# Fin du menu #}
+    </div>{# Fin du conteneur #}
+</nav>{# Fin de la navbar #}

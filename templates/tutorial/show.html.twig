@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}{# Hérite du gabarit de base #}
+
+{% block title %}{{ tutorial.title }} - DevDocs{% endblock %}{# Titre de l'onglet #}
+
+{% block header %}{# En-tête de l'article #}
+    {% include '_partials/_masthead.html.twig' with { heading: tutorial.title, subheading: tutorial.category.name, image: 'images/post-bg.jpg', post_style: true, meta: 'Publié par <strong>' ~ tutorial.author.pseudonyme|e ~ '</strong> le ' ~ tutorial.createdAt|date('d/m/Y à H:i') } %}{# Masthead article #}
+{% endblock %}{# Fin du bloc #}
+
+{% block body %}{# Contenu du détail #}
+<div class="row gx-4 gx-lg-5 justify-content-center">{# Grille #}
+    <div class="col-md-10 col-lg-8 col-xl-7">{# Colonne centrée #}
+        <div class="mb-3">{% include '_partials/_badges.html.twig' %}</div>{# Badges catégorie + tags #}
+
+        {% if is_granted('TUTORIAL_EDIT', tutorial) %}{# Boutons visibles seulement pour l'auteur (Voter) #}
+            <div class="d-flex gap-2 mb-4">{# Barre d'actions #}
+                <a href="{{ path('app_tutorial_edit', {slug: tutorial.slug}) }}" class="btn btn-sm btn-warning">Modifier</a>{# Bouton modifier #}
+                <form method="post" action="{{ path('app_tutorial_delete', {slug: tutorial.slug}) }}" onsubmit="return confirm('Supprimer ce tutoriel ?');">{# Formulaire de suppression #}
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ tutorial.id) }}">{# Jeton CSRF #}
+                    <button class="btn btn-sm btn-danger">Supprimer</button>{# Bouton supprimer #}
+                </form>{# Fin du formulaire #}
+            </div>{# Fin de la barre #}
+        {% endif %}{# Fin de la condition #}
+
+        <article class="tutorial-content mb-5">{{ tutorial.content|raw }}</article>{# Contenu HTML du tutoriel #}
+
+        <section id="comments">{# Section commentaires #}
+            <h3 class="mb-3">Commentaires <span class="badge text-bg-info">{{ tutorial.comments|length }}</span></h3>{# Titre + compteur #}
+
+            {% if app.user %}{# Membre connecté : formulaire #}
+                <div class="card mb-4"><div class="card-body">{# Carte du formulaire #}
+                    {{ form_start(commentForm) }}{# Début du formulaire #}
+                    {{ form_row(commentForm.content) }}{# Champ commentaire (thème Bootstrap 5) #}
+                    <button class="btn btn-primary">Publier</button>{# Bouton d'envoi #}
+                    {{ form_end(commentForm) }}{# Fin du formulaire #}
+                </div></div>{# Fin de la carte #}
+            {% else %}{# Visiteur anonyme #}
+                <div class="alert alert-secondary"><a href="{{ path('app_login') }}">Connectez-vous</a> pour laisser un commentaire.</div>{# Invitation à se connecter #}
+            {% endif %}{# Fin de la condition #}
+
+            {% for comment in tutorial.comments %}{# Commentaires triés du plus récent au plus ancien #}
+                <div class="comment py-3">{# Un commentaire #}
+                    <div class="small text-muted mb-1"><strong>{{ comment.author.pseudonyme }}</strong> · {{ comment.createdAt|date('d/m/Y H:i') }}</div>{# Auteur et date #}
+                    <p class="mb-0">{{ comment.content|nl2br }}</p>{# Texte échappé #}
+                </div>{# Fin du commentaire #}
+            {% else %}{# Aucun commentaire #}
+                <p class="text-muted">Soyez le premier à commenter !</p>{# Message vide #}
+            {% endfor %}{# Fin de la boucle #}
+        </section>{# Fin de la section #}
+    </div>{# Fin de la colonne #}
+</div>{# Fin de la grille #}
+{% endblock %}{# Fin du bloc #}

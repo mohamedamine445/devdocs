@@ -1,0 +1,13 @@
+<div class="col">{# Colonne de la grille #}
+    <div class="card h-100 tutorial-card">{# Card Bootstrap #}
+        <div class="card-body d-flex flex-column">{# Corps de la carte #}
+            <div class="mb-2">{% include '_partials/_badges.html.twig' %}</div>{# Badges catégorie + tags #}
+            <h5 class="card-title"><a href="{{ path('app_tutorial_show', {slug: tutorial.slug}) }}">{{ tutorial.title }}</a></h5>{# Titre cliquable #}
+            <p class="card-text text-muted small flex-grow-1">{{ tutorial.content|striptags|slice(0, 120) }}…</p>{# Extrait du contenu #}
+            <a href="{{ path('app_tutorial_show', {slug: tutorial.slug}) }}" class="btn btn-sm btn-outline-primary align-self-start">Lire →</a>{# Bouton de lecture #}
+        </div>{# Fin du corps #}
+        <div class="card-footer small text-muted">{# Pied de carte : métadonnées #}
+            Par <strong>{{ tutorial.author.pseudonyme }}</strong> · {{ tutorial.createdAt|date('d/m/Y') }}{# Auteur et date #}
+        </div>{# Fin du pied #}
+    </div>{# Fin de la carte #}
+</div>{# Fin de la colonne #}

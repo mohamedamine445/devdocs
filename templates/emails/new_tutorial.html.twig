@@ -1,0 +1,12 @@
+{% extends 'emails/_layout.html.twig' %}{# Hérite de la mise en page des e-mails #}
+{% block content %}{# Contenu #}
+    <h2 style="margin-top:0;">Nouveau tutoriel en ligne</h2>{# Titre #}
+    <p><strong>{{ tutorial.author.pseudonyme }}</strong> vient de publier :</p>{# Auteur #}
+    <table cellpadding="6" style="border-collapse:collapse;width:100%;">{# Détails #}
+        <tr><td style="color:#6c757d;">Titre</td><td><strong>{{ tutorial.title }}</strong></td></tr>{# Titre du tutoriel #}
+        <tr><td style="color:#6c757d;">Catégorie</td><td>{{ tutorial.category.name }}</td></tr>{# Catégorie #}
+        <tr><td style="color:#6c757d;">Tags</td><td>{{ tutorial.tags|map(t => t.name)|join(', ') }}</td></tr>{# Tags #}
+        <tr><td style="color:#6c757d;">Date</td><td>{{ tutorial.createdAt|date('d/m/Y H:i') }}</td></tr>{# Date #}
+    </table>{# Fin des détails #}
+    <p><a href="{{ url('app_tutorial_show', {slug: tutorial.slug}) }}" style="display:inline-block;background:#0085a1;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;">Voir le tutoriel</a></p>{# Bouton #}
+{% endblock %}{# Fin du bloc #}

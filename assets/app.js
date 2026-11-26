@@ -1,10 +1,5 @@
-import './stimulus_bootstrap.js';
-/*
- * Welcome to your app's main JavaScript file!
- *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
- */
-import './styles/app.css';
-
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+import './stimulus_bootstrap.js'; // Démarre Stimulus (Symfony UX)
+import 'bootstrap/dist/css/bootstrap.min.css'; // CSS de Bootstrap 5.3 (importmap)
+import 'bootstrap'; // JS de Bootstrap (navbar, alertes…)
+import './styles/app.css'; // CSS global de l'application
+import './js/clean-blog.js'; // Script du template Clean Blog (navbar au défilement)

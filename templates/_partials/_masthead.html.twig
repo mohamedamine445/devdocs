@@ -1,0 +1,13 @@
+<header class="masthead" style="background-image: url('{{ asset(image|default('images/home-bg.jpg')) }}')">{# En-tête avec image du template #}
+    <div class="container position-relative px-4 px-lg-5">{# Conteneur #}
+        <div class="row gx-4 gx-lg-5 justify-content-center">{# Grille Bootstrap #}
+            <div class="col-md-10 col-lg-8 col-xl-7">{# Colonne centrée #}
+                <div class="{{ post_style|default(false) ? 'post-heading' : 'site-heading' }}">{# Style titre site ou article #}
+                    <h1>{{ heading }}</h1>{# Titre #}
+                    {% if subheading|default(null) %}<span class="subheading">{{ subheading }}</span>{% endif %}{# Sous-titre optionnel #}
+                    {% if meta|default(null) %}<span class="meta">{{ meta|raw }}</span>{% endif %}{# Métadonnées optionnelles #}
+                </div>{# Fin du titre #}
+            </div>{# Fin de la colonne #}
+        </div>{# Fin de la grille #}
+    </div>{# Fin du conteneur #}
+</header>{# Fin de l'en-tête #}
